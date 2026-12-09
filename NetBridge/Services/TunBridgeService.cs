@@ -75,8 +75,8 @@ public sealed class TunBridgeService : IDisposable
             throw new InvalidOperationException("ساخت کارت شبکه مجازی NetBridge-TUN ناموفق بود. برنامه را با دسترسی Administrator اجرا کنید.");
         }
 
-        await RunNetshAsync($"interface ipv4 set address name="{TunAdapterName}" static 198.18.0.1 255.255.255.0");
-        await RunNetshAsync($"interface ipv4 set interface "{TunAdapterName}" metric=500");
+        await RunNetshAsync($"interface ipv4 set address name=\"{TunAdapterName}\" static 198.18.0.1 255.255.255.0");
+        await RunNetshAsync($"interface ipv4 set interface \"{TunAdapterName}\" metric=500");
 
         return TunAdapterName;
     }
