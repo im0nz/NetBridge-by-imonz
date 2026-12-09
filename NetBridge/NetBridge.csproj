@@ -44,4 +44,8 @@
     <EmbeddedResource Include="Resources\tun2socks.exe" Condition="Exists('Resources\tun2socks.exe')" LogicalName="NetBridge.Resources.tun2socks.exe" />
   </ItemGroup>
 
+<ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
 </Project>
