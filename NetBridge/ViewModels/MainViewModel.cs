@@ -382,7 +382,7 @@ public partial class MainViewModel : ObservableObject
             PrimaryButtonText = Loc.StopSharingText;
             StatusMessage = IsHotspotMode
                 ? (Loc.IsEnglish
-                    ? $"Active — Sharing {SelectedVpn.DisplayName} on Hotspot "{HotspotSsid}"."
+                    ? $"Active — Sharing {SelectedVpn.DisplayName} on Hotspot \"{HotspotSsid}\"."
                     : $"فعال — اینترنت {SelectedVpn.DisplayName} روی هات‌اسپات «{HotspotSsid}» در حال پخش است.")
                 : (Loc.IsEnglish
                     ? $"Active — Sharing {SelectedVpn.DisplayName} over LAN cable."
@@ -456,7 +456,7 @@ public partial class MainViewModel : ObservableObject
         SelectedQuickPreset = preset;
         NewPresetName = string.Empty;
         PersistCurrentSettings();
-        StatusMessage = Loc.IsEnglish ? $"Profile "{name}" saved." : $"پروفایل «{name}» ذخیره شد.";
+        StatusMessage = Loc.IsEnglish ? $"Profile \"{name}\" saved." : $"پروفایل «{name}» ذخیره شد.";
     }
 
     [RelayCommand]
@@ -480,7 +480,7 @@ public partial class MainViewModel : ObservableObject
         }
 
         StatusMessage = Loc.IsEnglish
-            ? $"Profile "{SelectedQuickPreset.ProfileName}" applied."
+            ? $"Profile \"{SelectedQuickPreset.ProfileName}\" applied."
             : $"پروفایل «{SelectedQuickPreset.ProfileName}» بارگذاری شد.";
     }
 
@@ -493,7 +493,7 @@ public partial class MainViewModel : ObservableObject
         SelectedQuickPreset = SavedPresets.FirstOrDefault();
         PersistCurrentSettings();
         StatusMessage = Loc.IsEnglish
-            ? $"Profile "{removedName}" deleted."
+            ? $"Profile \"{removedName}\" deleted."
             : $"پروفایل «{removedName}» حذف شد.";
     }
 
