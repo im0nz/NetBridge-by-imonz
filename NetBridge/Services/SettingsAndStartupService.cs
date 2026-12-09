@@ -112,11 +112,11 @@ public sealed class SettingsAndStartupService
                 string? exePath = Environment.ProcessPath;
                 if (string.IsNullOrWhiteSpace(exePath)) return;
 
-                RunSchtasks($"/create /tn "{ScheduledTaskName}" /tr "\"{exePath}\" --minimized" /sc onlogon /rl highest /f");
+                RunSchtasks($"/create /tn \"{ScheduledTaskName}\" /tr \"\\\"{exePath}\\\" --minimized\" /sc onlogon /rl highest /f");
             }
             else
             {
-                RunSchtasks($"/delete /tn "{ScheduledTaskName}" /f");
+                RunSchtasks($"/delete /tn \"{ScheduledTaskName}\" /f");
             }
         }
         catch
