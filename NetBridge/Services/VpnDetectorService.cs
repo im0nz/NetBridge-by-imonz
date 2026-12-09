@@ -260,10 +260,7 @@ public sealed class VpnDetectorService
         await tcp.ConnectAsync(host, port, cts.Token);
 
         NetworkStream stream = tcp.GetStream();
-        byte[] req = Encoding.ASCII.GetBytes("CONNECT 1.1.1.1:443 HTTP/1.1
-Host: 1.1.1.1:443
-
-");
+        byte[] req = Encoding.ASCII.GetBytes("CONNECT 1.1.1.1:443 HTTP/1.1\r\nHost: 1.1.1.1:443\r\n\r\n");
         await stream.WriteAsync(req, cts.Token);
 
         byte[] buf = new byte[64];
