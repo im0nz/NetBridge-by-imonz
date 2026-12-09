@@ -118,21 +118,21 @@ public sealed class GitHubUpdaterService
             "@echo off",
             "timeout /t 2 /nobreak >nul",
             ":waitloop",
-            $"tasklist /FI "PID eq {currentPid}" | find "{currentPid}" >nul",
+            $"tasklist /FI \"PID eq {currentPid}\" | find \"{currentPid}\" >nul",
             "if not errorlevel 1 (",
             "    timeout /t 1 /nobreak >nul",
             "    goto waitloop",
             ")",
-            $"move /Y "{downloadedExe}" "{currentExePath}" >nul",
-            $"start "" "{currentExePath}"",
-            "del "%~f0"");
+            $"move /Y \"{downloadedExe}\" \"{currentExePath}\" >nul",
+            $"start \"\" \"{currentExePath}\"",
+            "del \"%~f0\"");
 
         await File.WriteAllTextAsync(updaterBat, script, ct);
 
         Process.Start(new ProcessStartInfo
         {
             FileName = "cmd.exe",
-            Arguments = $"/c "{updaterBat}"",
+            Arguments = $"/c \"{updaterBat}\"",
             UseShellExecute = false,
             CreateNoWindow = true
         });
