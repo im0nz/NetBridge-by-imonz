@@ -37,7 +37,15 @@ public partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsSimpleMode))]
     private bool _isAdvancedMode;
 
-    public bool IsSimpleMode => !IsAdvancedMode;
+   public bool IsSimpleMode
+{
+    get => !IsAdvancedMode;
+    set
+    {
+        if (IsAdvancedMode == value)
+            IsAdvancedMode = !value;
+    }
+}
 
     [ObservableProperty] private ThemeOption? _selectedTheme;
     [ObservableProperty] private VpnEndpoint? _selectedVpn;
