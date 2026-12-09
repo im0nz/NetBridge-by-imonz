@@ -16,41 +16,61 @@ public partial class App : System.Windows.Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
-        base.OnStartup(e);
-
-        var settingsService = new SettingsAndStartupService();
-        var vpnDetector = new VpnDetectorService();
-        var tunBridge = new TunBridgeService(settingsService);
-        var hotspotAndIcs = new HotspotAndIcsService(settingsService);
-        var qrCodeService = new QrCodeService();
-        var updaterService = new GitHubUpdaterService();
-
-        _viewModel = new MainViewModel(
-            vpnDetector,
-            tunBridge,
-            hotspotAndIcs,
-            qrCodeService,
-            updaterService,
-            settingsService);
-
-        _mainWindow = new MainWindow(_viewModel);
-        SetupSystemTray();
-
-        AppDomain.CurrentDomain.ProcessExit += (_, _) => SafeCleanup();
-        SystemEvents.SessionEnding += (_, _) => SafeCleanup();
         DispatcherUnhandledException += (_, args) =>
         {
             SafeCleanup();
-            args.Handled = false;
+            System.Windows.MessageBox.Show(
+                $"خطا در اجرای برنامه:\n\n{args.Exception.Message}\n\nجزئیات:\n{args.Exception.InnerException?.Message}",
+                "NetBridge Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            args.Handled = true;
+            Shutdown();
         };
 
-        bool startMinimized = e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
-        if (!startMinimized)
-        {
-            _mainWindow.Show();
-        }
+        base.OnStartup(e);
 
-        await _viewModel.InitializeAsync();
+        try
+        {
+            var settingsService = new SettingsAndStartupService();
+            var vpnDetector = new VpnDetectorService();
+            var tunBridge = new TunBridgeService(settingsService);
+            var hotspotAndIcs = new HotspotAndIcsService(settingsService);
+            var qrCodeService = new QrCodeService();
+            var updaterService = new GitHubUpdaterService();
+
+            _viewModel = new MainViewModel(
+                vpnDetector,
+                tunBridge,
+                hotspotAndIcs,
+                qrCodeService,
+                updaterService,
+                settingsService);
+
+            SetupSystemTray();
+            _mainWindow = new MainWindow(_viewModel);
+
+            AppDomain.CurrentDomain.ProcessExit += (_, _) => SafeCleanup();
+            SystemEvents.SessionEnding += (_, _) => SafeCleanup();
+
+            bool startMinimized = e.Args.Any(a => a.Equals("--minimized", StringComparison.OrdinalIgnoreCase));
+            if (!startMinimized)
+            {
+                _mainWindow.Show();
+            }
+
+            await _viewModel.InitializeAsync();
+        }
+        catch (Exception ex)
+        {
+            SafeCleanup();
+            System.Windows.MessageBox.Show(
+                $"خطا در راه‌اندازی:\n\n{ex.Message}\n\n{ex.InnerException?.Message}",
+                "NetBridge Startup Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            Shutdown();
+        }
     }
 
     private void SetupSystemTray()
