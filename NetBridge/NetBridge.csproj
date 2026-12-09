@@ -6,7 +6,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-<ImplicitUsings>enable</ImplicitUsings>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
@@ -44,7 +43,7 @@
     <EmbeddedResource Include="Resources\tun2socks.exe" Condition="Exists('Resources\tun2socks.exe')" LogicalName="NetBridge.Resources.tun2socks.exe" />
   </ItemGroup>
 
-<ItemGroup>
+  <ItemGroup>
     <Using Remove="System.Windows.Forms" />
   </ItemGroup>
 
