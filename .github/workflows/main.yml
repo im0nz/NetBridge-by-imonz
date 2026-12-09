@@ -1,0 +1,63 @@
+name: Build and Release NetBridge
+
+on:
+  push:
+    branches: [ "main" ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-singlefile:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore NetBridge/NetBridge.csproj
+
+      - name: Publish Single-File Windows x64 Executable
+        run: >
+          dotnet publish NetBridge/NetBridge.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          -o ./publish
+
+      - name: Generate SHA-256 Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash ./publish/NetBridge.exe -Algorithm SHA256).Hash
+          "$hash  NetBridge.exe" | Out-File -FilePath ./publish/NetBridge.exe.sha256 -Encoding utf8
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetBridge-win-x64
+          path: |
+            ./publish/NetBridge.exe
+            ./publish/NetBridge.exe.sha256
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ./publish/NetBridge.exe
+            ./publish/NetBridge.exe.sha256
+          generate_release_notes: true
