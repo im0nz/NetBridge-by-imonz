@@ -166,8 +166,8 @@ public sealed class HotspotAndIcsService
             RecoveryState? state = _settingsService.LoadRecoveryState();
             if (state is not null && !string.IsNullOrWhiteSpace(state.PrivateAdapterName))
             {
-                await RunNetshAsync($"interface ipv4 set dnsservers name="{state.PrivateAdapterName}" source=dhcp");
-                await RunNetshAsync($"interface ipv4 set subinterface "{state.PrivateAdapterName}" mtu=1500 store=persistent");
+                await RunNetshAsync($"interface ipv4 set dnsservers name=\"{state.PrivateAdapterName}\" source=dhcp");
+                await RunNetshAsync($"interface ipv4 set subinterface \"{state.PrivateAdapterName}\" mtu=1500 store=persistent");
             }
 
             DisableAllIcsMappings();
@@ -206,11 +206,11 @@ public sealed class HotspotAndIcsService
     {
         try
         {
-            RunNetshSync($"advfirewall firewall delete rule name="{KillSwitchFirewallRuleName}"");
+            RunNetshSync($"advfirewall firewall delete rule name=\"{KillSwitchFirewallRuleName}\"");
             if (block)
             {
                 RunNetshSync(
-                    $"advfirewall firewall add rule name="{KillSwitchFirewallRuleName}" dir=out action=block remoteip=any localip=192.168.137.0/24 enable=yes");
+                    $"advfirewall firewall add rule name=\"{KillSwitchFirewallRuleName}\" dir=out action=block remoteip=any localip=192.168.137.0/24 enable=yes");
             }
         }
         catch
@@ -326,19 +326,19 @@ public sealed class HotspotAndIcsService
 
             if (!string.IsNullOrWhiteSpace(p1))
             {
-                await RunNetshAsync($"interface ipv4 set dnsservers name="{privateAdapterName}" static {p1} primary validate=no");
+                await RunNetshAsync($"interface ipv4 set dnsservers name=\"{privateAdapterName}\" static {p1} primary validate=no");
                 if (!string.IsNullOrWhiteSpace(p2))
                 {
-                    await RunNetshAsync($"interface ipv4 add dnsservers name="{privateAdapterName}" {p2} index=2 validate=no");
+                    await RunNetshAsync($"interface ipv4 add dnsservers name=\"{privateAdapterName}\" {p2} index=2 validate=no");
                 }
             }
         }
 
         if (consoleMode)
         {
-            await RunNetshAsync($"interface ipv4 set subinterface "{publicAdapterName}" mtu=1420 store=active");
-            await RunNetshAsync($"interface ipv4 set subinterface "{privateAdapterName}" mtu=1450 store=active");
-            await RunNetshAsync("advfirewall firewall set rule group="Network Discovery" new enable=Yes");
+            await RunNetshAsync($"interface ipv4 set subinterface \"{publicAdapterName}\" mtu=1420 store=active");
+            await RunNetshAsync($"interface ipv4 set subinterface \"{privateAdapterName}\" mtu=1450 store=active");
+            await RunNetshAsync("advfirewall firewall set rule group=\"Network Discovery\" new enable=Yes");
             await RunCommandWithOutputAsync("sc.exe", "start upnphost");
         }
     }
