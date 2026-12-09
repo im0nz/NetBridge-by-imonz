@@ -7,7 +7,7 @@ using Forms = System.Windows.Forms;
 
 namespace NetBridge;
 
-public partial class App : Application
+public partial class App : System.Windows.Application
 {
     private MainViewModel? _viewModel;
     private MainWindow? _mainWindow;
