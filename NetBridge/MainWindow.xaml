@@ -4,9 +4,9 @@
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  Title="NetBridge by imonz"
                  Width="880"
-                 Height="790"
+                 Height="850"
                  MinWidth="760"
-                 MinHeight="660"
+                 MinHeight="720"
                  WindowStartupLocation="CenterScreen"
                  Background="{DynamicResource AppBackgroundBrush}"
                  Foreground="{DynamicResource TextPrimaryBrush}"
@@ -20,17 +20,18 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="14" />
-            <Setter Property="Padding" Value="16" />
-            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,10" />
         </Style>
 
         <Style x:Key="AccentButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource DastkhatFont}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="16,10" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontSize" Value="16" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -57,10 +58,11 @@
         <Style x:Key="SubtleButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource CardElevatedBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="FontFamily" Value="{StaticResource DastkhatFont}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="12,7" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13.5" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -84,7 +86,10 @@
         </Style>
     </Window.Resources>
 
-    <Grid FlowDirection="{Binding Loc.FlowDirectionStr}">
+    <Grid FlowDirection="{Binding Loc.FlowDirectionStr}"
+          TextElement.FontFamily="{StaticResource DastkhatFont}"
+          TextOptions.TextFormattingMode="Ideal"
+          TextOptions.TextRenderingMode="ClearType">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -101,7 +106,7 @@
         <!-- Main Scrollable Content -->
         <ScrollViewer Grid.Row="1"
                       VerticalScrollBarVisibility="Auto"
-                      Padding="20,6,20,12">
+                      Padding="18,4,18,8">
             <StackPanel>
 
                 <!-- TOP HEADER CARD: Brand + Mode Switcher + Theme + Language -->
@@ -122,8 +127,8 @@
 
                             <Image Grid.Column="0"
                                    Source="pack://application:,,,/Assets/app.png"
-                                   Width="46"
-                                   Height="46"
+                                   Width="44"
+                                   Height="44"
                                    Margin="0,0,12,0"
                                    VerticalAlignment="Center" />
 
@@ -148,7 +153,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock Text="{Binding Loc.AppSubtitle}"
-                                           FontSize="13"
+                                           FontSize="13.5"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
                                            Margin="0,2,0,0" />
                             </StackPanel>
@@ -170,8 +175,8 @@
                                 BorderBrush="{DynamicResource BorderBrushSubtle}"
                                 BorderThickness="1"
                                 CornerRadius="10"
-                                Padding="10,8"
-                                Margin="0,14,0,0">
+                                Padding="10,7"
+                                Margin="0,12,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
@@ -183,17 +188,19 @@
                                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                                     <RadioButton Content="{Binding Loc.SimpleModeLabel}"
                                                  IsChecked="{Binding IsSimpleMode, Mode=TwoWay}"
+                                                 FontFamily="{StaticResource DastkhatFont}"
                                                  GroupName="UiComplexityMode"
                                                  Margin="0,0,14,0"
-                                                 FontSize="14"
+                                                 FontSize="14.5"
                                                  FontWeight="SemiBold"
                                                  Foreground="{DynamicResource TextPrimaryBrush}"
                                                  VerticalAlignment="Center"
                                                  Cursor="Hand" />
                                     <RadioButton Content="{Binding Loc.AdvancedModeLabel}"
                                                  IsChecked="{Binding IsAdvancedMode, Mode=TwoWay}"
+                                                 FontFamily="{StaticResource DastkhatFont}"
                                                  GroupName="UiComplexityMode"
-                                                 FontSize="14"
+                                                 FontSize="14.5"
                                                  FontWeight="SemiBold"
                                                  Foreground="{DynamicResource AccentBrush}"
                                                  VerticalAlignment="Center"
@@ -204,13 +211,14 @@
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Loc.ThemeLabel}"
                                                Foreground="{DynamicResource TextSecondaryBrush}"
-                                               FontSize="13"
+                                               FontSize="13.5"
                                                VerticalAlignment="Center"
                                                Margin="0,0,8,0" />
                                     <ComboBox ItemsSource="{Binding AvailableThemes}"
                                               SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                                              FontFamily="{StaticResource DastkhatFont}"
                                               Width="195"
-                                              FontSize="13">
+                                              FontSize="13.5">
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -220,6 +228,7 @@
                                                              Margin="0,0,8,0"
                                                              VerticalAlignment="Center" />
                                                     <TextBlock Text="{Binding DisplayName}"
+                                                               FontFamily="{StaticResource DastkhatFont}"
                                                                VerticalAlignment="Center" />
                                                 </StackPanel>
                                             </DataTemplate>
@@ -237,18 +246,18 @@
                         BorderBrush="{DynamicResource AccentBrush}"
                         BorderThickness="1"
                         CornerRadius="10"
-                        Padding="12,8"
-                        Margin="0,0,0,12">
+                        Padding="12,7"
+                        Margin="0,0,0,10">
                     <TextBlock Text="{Binding Loc.SimpleModeHint}"
                                Foreground="{DynamicResource TextPrimaryBrush}"
-                               FontSize="13"
+                               FontSize="13.5"
                                TextWrapping="Wrap" />
                 </Border>
 
                 <!-- STEP 1: SELECT ACTIVE VPN OR PROXY (Shared, with Manual Port in Advanced Mode) -->
                 <Border Style="{StaticResource CardBorderStyle}">
                     <StackPanel>
-                        <Grid Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -256,7 +265,7 @@
 
                             <TextBlock Grid.Column="0"
                                        Text="{Binding Loc.Step1Title}"
-                                       FontSize="16"
+                                       FontSize="16.5"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource AccentBrush}"
                                        VerticalAlignment="Center" />
@@ -269,7 +278,8 @@
 
                         <ComboBox ItemsSource="{Binding DetectedVpns}"
                                   SelectedItem="{Binding SelectedVpn, Mode=TwoWay}"
-                                  MinHeight="46">
+                                  FontFamily="{StaticResource DastkhatFont}"
+                                  MinHeight="44">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <Grid Margin="2,3">
@@ -289,7 +299,7 @@
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding DisplayName}"
                                                        FontWeight="Bold"
-                                                       FontSize="14" />
+                                                       FontSize="14.5" />
                                             <TextBlock Text="{Binding LocalizedSubtitle}"
                                                        FontFamily="{StaticResource TechFont}"
                                                        FontSize="11.5"
@@ -303,7 +313,8 @@
                                                 Margin="10,0,0,0"
                                                 VerticalAlignment="Center">
                                             <TextBlock Text="{Binding StatusBadgeText}"
-                                                       FontSize="11.5"
+                                                       FontFamily="{StaticResource DastkhatFont}"
+                                                       FontSize="12"
                                                        Foreground="{DynamicResource AccentBrush}" />
                                         </Border>
                                     </Grid>
@@ -313,7 +324,7 @@
 
                         <!-- Manual Proxy Port (ADVANCED MODE ONLY) -->
                         <Grid Visibility="{Binding IsAdvancedMode, Converter={StaticResource BoolToVis}}"
-                              Margin="0,12,0,0">
+                              Margin="0,10,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="140" />
@@ -323,7 +334,7 @@
                             <TextBlock Grid.Column="0"
                                        Text="{Binding Loc.CustomProxyPortLabel}"
                                        Foreground="{DynamicResource TextSecondaryBrush}"
-                                       FontSize="13"
+                                       FontSize="13.5"
                                        VerticalAlignment="Center"
                                        Margin="0,0,10,0" />
                             <TextBox Grid.Column="1"
@@ -338,23 +349,25 @@
                 <Border Style="{StaticResource CardBorderStyle}">
                     <StackPanel>
                         <TextBlock Text="{Binding Loc.Step2Title}"
-                                   FontSize="16"
+                                   FontSize="16.5"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource AccentBrush}"
-                                   Margin="0,0,0,10" />
+                                   Margin="0,0,0,8" />
 
                         <!-- Mode Radio Buttons: Wi-Fi Hotspot vs LAN -->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                             <RadioButton Content="{Binding Loc.ModeHotspotLabel}"
                                          IsChecked="{Binding IsHotspotMode, Mode=TwoWay}"
+                                         FontFamily="{StaticResource DastkhatFont}"
                                          GroupName="ShareDestMode"
-                                         FontSize="14"
+                                         FontSize="14.5"
                                          Margin="0,0,22,0"
                                          Cursor="Hand" />
                             <RadioButton Content="{Binding Loc.ModeLanLabel}"
                                          IsChecked="{Binding IsLanMode, Mode=TwoWay}"
+                                         FontFamily="{StaticResource DastkhatFont}"
                                          GroupName="ShareDestMode"
-                                         FontSize="14"
+                                         FontSize="14.5"
                                          Cursor="Hand" />
                         </StackPanel>
 
@@ -367,17 +380,17 @@
 
                             <StackPanel Grid.Column="0" Margin="0,0,16,0">
                                 <TextBlock Text="{Binding Loc.SsidLabel}"
-                                           FontSize="13"
+                                           FontSize="13.5"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
-                                           Margin="0,0,0,4" />
+                                           Margin="0,0,0,3" />
                                 <TextBox Text="{Binding HotspotSsid, UpdateSourceTrigger=PropertyChanged}"
                                          FontFamily="{StaticResource TechFont}"
-                                         Margin="0,0,0,10" />
+                                         Margin="0,0,0,8" />
 
                                 <TextBlock Text="{Binding Loc.PasswordLabel}"
-                                           FontSize="13"
+                                           FontSize="13.5"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
-                                           Margin="0,0,0,4" />
+                                           Margin="0,0,0,3" />
                                 <TextBox Text="{Binding HotspotPassword, UpdateSourceTrigger=PropertyChanged}"
                                          FontFamily="{StaticResource TechFont}" />
                             </StackPanel>
@@ -389,14 +402,15 @@
                                     VerticalAlignment="Center">
                                 <StackPanel>
                                     <Image Source="{Binding HotspotQrCode}"
-                                           Width="104"
-                                           Height="104" />
+                                           Width="98"
+                                           Height="98" />
                                     <TextBlock Text="{Binding Loc.ScanQrLabel}"
                                                Foreground="#111827"
-                                               FontSize="11"
+                                               FontFamily="{StaticResource DastkhatFont}"
+                                               FontSize="11.5"
                                                FontWeight="SemiBold"
                                                HorizontalAlignment="Center"
-                                               Margin="0,4,0,0" />
+                                               Margin="0,3,0,0" />
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -404,7 +418,7 @@
                         <!-- LAN Adapter Panel -->
                         <StackPanel Visibility="{Binding IsLanMode, Converter={StaticResource BoolToVis}}">
                             <TextBlock Text="{Binding Loc.SelectLanPortLabel}"
-                                       FontSize="13"
+                                       FontSize="13.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                        Margin="0,0,0,4" />
                             <ComboBox ItemsSource="{Binding LanAdapters}"
@@ -414,17 +428,18 @@
 
                         <!-- ADVANCED MODE SETTINGS: Smart DNS, Console Mode, Kill-Switch, Quick Profiles, Auto-Start -->
                         <StackPanel Visibility="{Binding IsAdvancedMode, Converter={StaticResource BoolToVis}}"
-                                    Margin="0,14,0,0">
+                                    Margin="0,12,0,0">
 
-                            <Separator Background="{DynamicResource BorderBrushSubtle}" Margin="0,0,0,12" />
+                            <Separator Background="{DynamicResource BorderBrushSubtle}" Margin="0,0,0,10" />
 
                             <!-- Smart DNS -->
                             <TextBlock Text="{Binding Loc.SmartDnsLabel}"
-                                       FontSize="13"
+                                       FontSize="13.5"
                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                        Margin="0,0,0,4" />
                             <ComboBox ItemsSource="{Binding DnsPresets}"
                                       SelectedItem="{Binding SelectedDnsPreset, Mode=TwoWay}"
+                                      FontFamily="{StaticResource DastkhatFont}"
                                       DisplayMemberPath="DisplayLabel" />
 
                             <!-- Custom Primary / Secondary DNS -->
@@ -446,17 +461,20 @@
                             </Grid>
 
                             <!-- Console Mode, Kill-Switch & Start with Windows -->
-                            <WrapPanel Margin="0,12,0,0">
+                            <WrapPanel Margin="0,10,0,0">
                                 <CheckBox Content="{Binding Loc.ConsoleModeLabel}"
                                           IsChecked="{Binding ConsoleModeEnabled, Mode=TwoWay}"
+                                          FontFamily="{StaticResource DastkhatFont}"
                                           ToolTip="{Binding Loc.ConsoleModeTooltip}"
                                           Margin="0,0,18,6" />
                                 <CheckBox Content="{Binding Loc.KillSwitchLabel}"
                                           IsChecked="{Binding KillSwitchEnabled, Mode=TwoWay}"
+                                          FontFamily="{StaticResource DastkhatFont}"
                                           ToolTip="{Binding Loc.KillSwitchTooltip}"
                                           Margin="0,0,18,6" />
                                 <CheckBox Content="{Binding Loc.StartWithWindowsLabel}"
                                           IsChecked="{Binding StartWithWindows, Mode=TwoWay}"
+                                          FontFamily="{StaticResource DastkhatFont}"
                                           Margin="0,0,0,6" />
                             </WrapPanel>
 
@@ -466,7 +484,7 @@
                                     BorderThickness="1"
                                     CornerRadius="10"
                                     Padding="10"
-                                    Margin="0,10,0,0">
+                                    Margin="0,8,0,0">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
@@ -489,6 +507,7 @@
                                         <ComboBox Grid.Column="1"
                                                   ItemsSource="{Binding SavedPresets}"
                                                   SelectedItem="{Binding SelectedQuickPreset, Mode=TwoWay}"
+                                                  FontFamily="{StaticResource DastkhatFont}"
                                                   DisplayMemberPath="ProfileName"
                                                   Margin="0,0,8,0" />
                                         <Button Grid.Column="2"
@@ -510,6 +529,7 @@
 
                                         <TextBox Grid.Column="0"
                                                  Text="{Binding NewPresetName, UpdateSourceTrigger=PropertyChanged}"
+                                                 FontFamily="{StaticResource DastkhatFont}"
                                                  ToolTip="{Binding Loc.PresetNamePlaceholder}"
                                                  Margin="0,0,8,0" />
                                         <Button Grid.Column="1"
@@ -524,28 +544,28 @@
                 </Border>
 
                 <!-- PRIMARY START / STOP ACTION + LIVE STATUS & CONNECTED CLIENTS -->
-                <Border Style="{StaticResource CardBorderStyle}">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0">
                     <StackPanel>
                         <Button Content="{Binding PrimaryButtonText}"
                                 Command="{Binding ToggleSharingCommand}"
                                 Style="{StaticResource AccentButtonStyle}"
-                                Height="48"
+                                Height="46"
                                 Margin="0,0,0,10" />
 
                         <Border Background="{DynamicResource CardElevatedBrush}"
                                 BorderBrush="{DynamicResource BorderBrushSubtle}"
                                 BorderThickness="1"
                                 CornerRadius="8"
-                                Padding="10,8"
-                                Margin="0,0,0,12">
+                                Padding="10,7"
+                                Margin="0,0,0,10">
                             <TextBlock Text="{Binding StatusMessage}"
-                                       FontSize="13.5"
+                                       FontSize="14"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                        TextWrapping="Wrap" />
                         </Border>
 
                         <!-- Connected Devices & Live Speed Header -->
-                        <Grid Margin="0,0,0,8">
+                        <Grid Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -553,7 +573,7 @@
 
                             <TextBlock Grid.Column="0"
                                        Text="{Binding Loc.ConnectedDevicesTitle}"
-                                       FontSize="14"
+                                       FontSize="14.5"
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                        VerticalAlignment="Center" />
@@ -613,7 +633,7 @@
                 Background="{DynamicResource CardBackgroundBrush}"
                 BorderBrush="{DynamicResource BorderBrushSubtle}"
                 BorderThickness="0,1,0,0"
-                Padding="20,8">
+                Padding="20,7">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -622,7 +642,7 @@
 
                 <TextBlock Grid.Column="0"
                            Text="{Binding Loc.FooterTagline}"
-                           FontSize="12"
+                           FontSize="12.5"
                            Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center" />
 
