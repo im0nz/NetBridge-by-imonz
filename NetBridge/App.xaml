@@ -1,0 +1,26 @@
+<Application x:Class="NetBridge.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+                <ResourceDictionary Source="Themes/ObsidianGreen.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+            <!-- فونت دست‌خط (Dastkhat) برای متن‌های فارسی و عنوان‌ها با فونت پشتیبان -->
+            <FontFamily x:Key="DastkhatFont">pack://application:,,,/Assets/Fonts/#Dastkhat, Segoe UI</FontFamily>
+
+            <!-- فونت فنی و تراز برای آدرس IP، پورت‌ها و سرعت لحظه‌ای -->
+            <FontFamily x:Key="TechFont">Segoe UI, Consolas</FontFamily>
+
+            <Style TargetType="Window">
+                <Setter Property="FontFamily" Value="{StaticResource DastkhatFont}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
